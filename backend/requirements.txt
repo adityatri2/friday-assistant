@@ -1,0 +1,31 @@
+# Core API & Server
+fastapi==0.111.0
+uvicorn==0.29.0
+python-dotenv==1.0.1
+pydantic-settings==2.2.1
+
+# Real-time Voice Transport (May 2026 Stable Matrix)
+livekit==1.1.7
+livekit-api==1.1.0
+livekit-agents==1.5.8
+livekit-plugins-openai==1.5.8
+livekit-plugins-deepgram==1.5.8
+livekit-plugins-elevenlabs==1.5.8
+livekit-plugins-silero==0.7.2
+
+# Verified Stable Dependencies
+psutil==7.2.2
+certifi>=2025.6.15
+
+# AI Frameworks (Synced for 3.11)
+langgraph==1.1.10
+langchain==1.2.18
+langchain-openai==1.2.1
+
+chromadb==0.5.0
+
+# Tools
+pyautogui==0.9.54
+playwright==1.44.0
+duckduckgo-search==5.3.1
+python-multipart==0.0.9
