@@ -20,6 +20,7 @@ export default function Navbar({ connected, loading, onConnect, onDisconnect }: 
       <div className="navbar-inner">
         {/* Logo */}
         <div className="nav-logo">
+          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--cyan)', boxShadow: '0 0 12px var(--cyan)', marginRight: 6 }} />
           FRIDAY <span className="nav-logo-slash">/v1.0</span>
         </div>
 

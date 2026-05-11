@@ -15,8 +15,8 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
   const mouse = useMouse();
 
   const { scrollY } = useScroll();
-  const sceneY   = useTransform(scrollY, [0, 600], [0, -120]);
-  const contentY = useTransform(scrollY, [0, 600], [0,  -60]);
+  const sceneY = useTransform(scrollY, [0, 600], [0, -120]);
+  const contentY = useTransform(scrollY, [0, 600], [0, -60]);
   const opacityOut = useTransform(scrollY, [0, 500], [1, 0]);
 
   return (
@@ -25,7 +25,7 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
       style={{ position: 'relative', height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
     >
       {/* ── 3D scene (parallax on scroll) ── */}
-      <motion.div style={{ position: 'absolute', inset: 0, y: sceneY }}>
+      <motion.div style={{ position: 'absolute', inset: 0, left: '10%', y: sceneY }}>
         <HeroScene />
       </motion.div>
 
@@ -85,27 +85,27 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
         {/* Status pill — floats */}
         <motion.div
           variants={fadeUp}
-          style={{ display: 'flex', justifyContent: 'center', marginBottom: 40 }}
+          style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: 40 }}
           animate={{ y: [0, -6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <div className="status-pill">
-            <div className="status-dot" />
-            <span className="text-mono text-mono-cyan">Neural Cortex Online · All Systems Nominal</span>
+          <div className="status-pill" style={{ background: 'var(--black)', border: '1px solid var(--border-soft)' }}>
+            <div className="status-dot" style={{ background: 'var(--cyan)' }} />
+            <span className="text-mono text-mono-cyan" style={{ color: 'var(--white)' }}>LIVE · NEURAL CORTEX ONLINE</span>
           </div>
         </motion.div>
 
         {/* Headline — two parallax layers */}
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative', textAlign: 'left' }}>
           <motion.div
             style={{ x: mouse.nx * -8, y: mouse.ny * -5 }}
           >
             <motion.h1
               className="text-display"
               variants={fadeUp}
-              style={{ marginBottom: 24 }}
+              style={{ marginBottom: -10 }}
             >
-              Your AI that
+              Evolution Happened
             </motion.h1>
           </motion.div>
           <motion.div style={{ x: mouse.nx * 10, y: mouse.ny * 6 }}>
@@ -114,7 +114,7 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
               variants={fadeUp}
               style={{ marginBottom: 24 }}
             >
-              thinks out loud.
+              Behind Screens.
             </motion.h1>
           </motion.div>
         </div>
@@ -123,17 +123,16 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
         <motion.p
           className="text-subheading"
           variants={fadeUp}
-          style={{ maxWidth: 520, margin: '0 auto 48px', x: mouse.nx * -5 }}
+          style={{ maxWidth: 560, margin: '0 0 48px', x: mouse.nx * -5, textAlign: 'left' }}
         >
-          F.R.I.D.A.Y. — real-time voice AI powered by LLaMA&nbsp;3.1 on Groq,
-          Deepgram speech recognition, and LiveKit WebRTC.
+          F.R.I.D.A.Y. is a multi-modal AI assistant engineered to reason, plan, and execute across your entire workflow — from raw idea to shipped artifact.
         </motion.p>
 
         {/* Error */}
         {error && (
           <motion.p variants={fadeUp} style={{
             fontFamily: 'var(--font-mono)', fontSize: '0.7rem',
-            color: '#f87171', marginBottom: 20,
+            color: '#f87171', marginBottom: 20, textAlign: 'left'
           }}>
             ⚠ {error}
           </motion.p>
@@ -142,7 +141,7 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
         {/* CTAs */}
         <motion.div
           variants={fadeUp}
-          style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}
+          style={{ display: 'flex', gap: 14, justifyContent: 'flex-start', flexWrap: 'wrap' }}
         >
           <motion.button
             id="establish-link-hero"
@@ -151,32 +150,93 @@ export default function HeroSection({ loading, error, onConnect }: HeroSectionPr
             disabled={loading}
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(34,211,238,0.5), 0 8px 24px rgba(0,0,0,0.4)' }}
             whileTap={{ scale: 0.97 }}
+            style={{ padding: '16px 32px' }}
           >
             {loading && <span className="spinner" style={{ borderTopColor: '#000', borderColor: 'rgba(0,0,0,0.15)' }} />}
-            {loading ? 'Initializing...' : '⬡ Establish Link'}
+            ✨ Try F.R.I.D.A.Y. free ↗
           </motion.button>
 
-          <motion.a
-            href="#features"
+          <motion.button
             className="btn btn-ghost"
-            whileHover={{ scale: 1.03, borderColor: 'var(--border-cyan)', color: 'var(--cyan)' }}
+            whileHover={{ scale: 1.03, borderColor: 'var(--border)', background: 'var(--black-soft)' }}
             whileTap={{ scale: 0.97 }}
+            style={{ background: 'var(--black)', border: '1px solid var(--border-soft)', padding: '16px 32px' }}
           >
-            Explore capabilities →
-          </motion.a>
+            ▶ Watch the demo <span style={{ opacity: 0.5, marginLeft: 8 }}>01:42</span>
+          </motion.button>
         </motion.div>
 
-        {/* Tech hint */}
-        <motion.p
+        {/* Social Proof */}
+        <motion.div
           variants={fadeUp}
           style={{
-            fontFamily: 'var(--font-mono)', fontSize: '0.58rem',
-            color: 'var(--white-muted)', letterSpacing: '0.15em',
-            marginTop: 64, textTransform: 'uppercase',
+            display: 'flex', alignItems: 'center', gap: 16,
+            marginTop: 64, justifyContent: 'flex-start'
           }}
         >
-          Backend on :8000 · LiveKit Cloud · Groq Neural Core · Deepgram STT
-        </motion.p>
+          <div style={{ display: 'flex', marginLeft: 8 }}>
+            {[0x22d3ee, 0x67e8f9, 0x0ea5e9, 0xf97316].map((color, i) => (
+              <div key={i} style={{
+                width: 32, height: 32, borderRadius: '50%',
+                background: `#${color.toString(16).padStart(6, '0')}`,
+                marginLeft: -8, border: '2px solid var(--black)',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
+              }} />
+            ))}
+          </div>
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.9rem' }}>
+              50,000+ thinkers
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.55rem', color: 'var(--white-muted)', letterSpacing: '0.1em' }}>
+              ALREADY ORBIT F.R.I.D.A.Y.
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Telemetry Box (Absolute positioned to the right) */}
+        <motion.div
+          variants={fadeUp}
+          style={{
+            position: 'absolute', right: 0, bottom: 40,
+            background: 'rgba(10, 10, 12, 0.6)',
+            backdropFilter: 'blur(16px)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--r-md)',
+            padding: 24,
+            width: 320,
+            textAlign: 'left'
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--cyan)', letterSpacing: '0.1em' }}>
+              CORTEX TELEMETRY
+            </span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--white-muted)' }}>
+              UTC 04:21:09
+            </span>
+          </div>
+          {[
+            { label: 'REASONING', val: '94%' },
+            { label: 'MEMORY RECALL', val: '88%' },
+            { label: 'TOOL FLUENCY', val: '76%' },
+            { label: 'LATENCY BUDGET', val: '62%' }
+          ].map((item, i) => (
+            <div key={i} style={{ marginBottom: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--white-dim)' }}>{item.label}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--cyan)' }}>{item.val}</span>
+              </div>
+              <div style={{ width: '100%', height: 4, background: 'var(--border-soft)', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ width: item.val, height: '100%', background: 'var(--cyan)', boxShadow: '0 0 8px var(--cyan)' }} />
+              </div>
+            </div>
+          ))}
+          <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-soft)', fontFamily: 'var(--font-mono)', fontSize: '0.55rem', color: 'var(--white-muted)' }}>
+            42 active agents - all systems nominal
+          </div>
+        </motion.div>
+
       </motion.div>
 
       {/* ── Scroll cue ── */}

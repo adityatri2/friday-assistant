@@ -1,15 +1,15 @@
 import { useRef, useEffect } from 'react';
 
 export default function CursorGlow() {
-  const glowRef  = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
-  const dotRef   = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    let glowX = cx,  glowY = cy;
+    let glowX = cx, glowY = cy;
     let trailX = cx, trailY = cy;
-    let dotX = cx,   dotY = cy;
+    let dotX = cx, dotY = cy;
     let raf = 0;
     let isMoving = false;
     let moveTimer = 0;
@@ -28,27 +28,27 @@ export default function CursorGlow() {
 
     const animate = () => {
       // Glow: very slow, creates ambient light trail
-      glowX  = lerp(glowX,  cx, 0.055);
-      glowY  = lerp(glowY,  cy, 0.055);
-      // Trail: medium speed
-      trailX = lerp(trailX, cx, 0.18);
-      trailY = lerp(trailY, cy, 0.18);
-      // Dot: near instant
-      dotX   = lerp(dotX,   cx, 0.6);
-      dotY   = lerp(dotY,   cy, 0.6);
+      glowX = lerp(glowX, cx, 0.05);
+      glowY = lerp(glowY, cy, 0.05);
+      // Trail (Ring): following with slight lag
+      trailX = lerp(trailX, cx, 0.15);
+      trailY = lerp(trailY, cy, 0.15);
+      // Dot: fast
+      dotX = lerp(dotX, cx, 0.35);
+      dotY = lerp(dotY, cy, 0.35);
 
       if (glowRef.current) {
-        glowRef.current.style.left  = `${glowX - 280}px`;
-        glowRef.current.style.top   = `${glowY - 280}px`;
+        glowRef.current.style.left = `${glowX - 200}px`;
+        glowRef.current.style.top = `${glowY - 200}px`;
         glowRef.current.style.opacity = isMoving ? '1' : '0.6';
       }
       if (trailRef.current) {
-        trailRef.current.style.left = `${trailX - 80}px`;
-        trailRef.current.style.top  = `${trailY - 80}px`;
+        trailRef.current.style.left = `${trailX - 16}px`;
+        trailRef.current.style.top = `${trailY - 16}px`;
       }
       if (dotRef.current) {
         dotRef.current.style.left = `${dotX - 4}px`;
-        dotRef.current.style.top  = `${dotY - 4}px`;
+        dotRef.current.style.top = `${dotY - 4}px`;
       }
 
       raf = requestAnimationFrame(animate);
@@ -63,34 +63,32 @@ export default function CursorGlow() {
 
   return (
     <>
-      {/* ── Large ambient glow: illuminates the environment ── */}
+      {/* ── Large ambient glow: very subtle now ── */}
       <div
         ref={glowRef}
         style={{
           position: 'fixed',
-          width: 560, height: 560,
+          width: 400, height: 400,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(34,211,238,0.09) 0%, rgba(34,211,238,0.03) 45%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 70%)',
           pointerEvents: 'none',
-          zIndex: 9990,
+          zIndex: 99998,
           transition: 'opacity 0.6s ease',
-          mixBlendMode: 'screen',
         }}
       />
-      {/* ── Medium halo ── */}
+      {/* ── Outer Ring (Hollow) ── */}
       <div
         ref={trailRef}
         style={{
           position: 'fixed',
-          width: 160, height: 160,
+          width: 32, height: 32,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 70%)',
+          border: '1px solid rgba(34, 211, 238, 0.5)',
           pointerEvents: 'none',
-          zIndex: 9991,
-          mixBlendMode: 'screen',
+          zIndex: 99999,
         }}
       />
-      {/* ── Precision dot ── */}
+      {/* ── Precision dot (Solid) ── */}
       <div
         ref={dotRef}
         style={{
@@ -98,10 +96,9 @@ export default function CursorGlow() {
           width: 8, height: 8,
           borderRadius: '50%',
           background: 'var(--cyan)',
-          boxShadow: '0 0 12px rgba(34,211,238,0.8), 0 0 24px rgba(34,211,238,0.4)',
+          boxShadow: '0 0 10px rgba(34, 211, 238, 0.8)',
           pointerEvents: 'none',
-          zIndex: 9999,
-          mixBlendMode: 'screen',
+          zIndex: 100000,
         }}
       />
     </>

@@ -100,10 +100,6 @@ async def entrypoint(ctx: JobContext):
     participant = await ctx.wait_for_participant()
     logger.info(f"Participant joined: {participant.identity}. Initializing Neural Core...")
 
-    # Groq — llama-3.1-8b-instant is IDEAL for voice:
-    #   ✅ 20,000 tokens/minute (vs 12K for 70B)
-    #   ✅ 500,000 tokens/day  (vs 100K for 70B)
-    #   ✅ ~3x faster responses = better voice UX
     logger.info("🧠 Initializing Neural Core via Groq (8B Instant)...")
     brain = openai.LLM(
         base_url=settings.GROQ_BASE_URL,
@@ -127,8 +123,8 @@ async def entrypoint(ctx: JobContext):
     )
 
     session = AgentSession(
-        stt=deepgram.STT(api_key=settings.DEEPGRAM_API_KEY),
-        tts=deepgram.TTS(api_key=settings.DEEPGRAM_API_KEY),
+        stt=deepgram.STT(api_key=settings.DEEPGRAM_API_KEY, model="nova-2-general"),
+        tts=deepgram.TTS(api_key=settings.DEEPGRAM_API_KEY, model="aura-asteria-en"),
     )
 
     await session.start(assistant, room=ctx.room)
@@ -145,5 +141,5 @@ async def entrypoint(ctx: JobContext):
 if __name__ == "__main__":
     cli.run_app(WorkerOptions(
         entrypoint_fnc=entrypoint,
-        load_threshold=0.99  # Prevents "full capacity" errors on busy Windows systems
+        load_threshold=100.0  # Bypass CPU load capacity limits on busy Windows systems
     ))

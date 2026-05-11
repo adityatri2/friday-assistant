@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import Lenis from '@studio-freight/lenis';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import './styles/globals.css';
-import '@livekit/components-styles/dist/index.css';
+import '@livekit/components-styles';
+
 
 import Navbar from './components/layout/Navbar';
 import CursorGlow from './components/CursorGlow';
@@ -38,11 +39,8 @@ export default function App() {
     return () => lenis.destroy();
   }, []);
 
-  /* ── Hide default cursor ── */
-  useEffect(() => {
-    document.body.style.cursor = 'none';
-    return () => { document.body.style.cursor = ''; };
-  }, []);
+  /* ── Cursor Glow is active, but we keep system cursor for better UX if requested ── */
+
 
   const connect = useCallback(async () => {
     setLoading(true);
@@ -70,16 +68,13 @@ export default function App() {
   return (
     <>
       {/* ── Layer 0: Base dark bg ── */}
-      <div style={{ position: 'fixed', inset: 0, background: 'var(--black)', zIndex: 0 }} />
+      <div style={{ position: 'fixed', inset: 0, background: 'var(--black)', zIndex: 0, cursor: 'auto' }} />
 
       {/* ── Layer 1: Living ambient canvas (orbs + particles + grid + scan) ── */}
       <AmbientBackground />
 
       {/* ── Vignette (permanent depth overlay) ── */}
       <div className="vignette" />
-
-      {/* ── Layer 2: Custom cursor glow ── */}
-      <CursorGlow />
 
       {/* ── Layer 3: Fixed glass navbar ── */}
       <Navbar
@@ -90,27 +85,33 @@ export default function App() {
       />
 
       {/* ── Layer 4: Scrollable page content ── */}
-      <main style={{ position: 'relative', zIndex: 10 }}>
-        <HeroSection loading={loading} error={error} onConnect={connect} />
+      <AnimatePresence>
+        {!connected && (
+          <motion.main 
+            key="main-content"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: 'relative', zIndex: 10 }}
+          >
+            <HeroSection loading={loading} error={error} onConnect={connect} />
+            
+            <div style={{
+              height: 160,
+              background: 'linear-gradient(180deg, transparent 0%, rgba(34,211,238,0.025) 50%, transparent 100%)',
+              pointerEvents: 'none',
+            }} />
 
-        {/* Gradient bleed between sections */}
-        <div style={{
-          height: 160,
-          background: 'linear-gradient(180deg, transparent 0%, rgba(34,211,238,0.025) 50%, transparent 100%)',
-          pointerEvents: 'none',
-        }} />
+            <FeaturesSection />
+            <HowItWorks />
+            <CTASection loading={loading} onConnect={connect} />
+            <FooterSection />
+          </motion.main>
+        )}
+      </AnimatePresence>
 
-        <FeaturesSection />
+      <CursorGlow />
 
-        <div style={{
-          height: 120,
-          background: 'linear-gradient(180deg, transparent 0%, rgba(34,211,238,0.02) 100%)',
-        }} />
-
-        <HowItWorks />
-        <CTASection loading={loading} onConnect={connect} />
-        <FooterSection />
-      </main>
 
       {/* ── Layer 5: Session overlay (voice call) ── */}
       <AnimatePresence>
